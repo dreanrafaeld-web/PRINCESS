@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just For You 💗</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins','Segoe UI',sans-serif;}
+
+    body{
+      min-height:100vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4') center/cover no-repeat;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+      color:#fff;
+    }
+
+    /* IMPORTANT FIX: overlay is part of background now, not a ::before layer */
+
+    .card{
+      position:relative;
+      background:rgba(255,255,255,0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius:32px;
+      padding:40px 32px;
+      max-width:420px;
+      width:90%;
+      text-align:center;
+      box-shadow:0 40px 70px rgba(0,0,0,0.45);
+      z-index:5;
+      animation:softIn 1.4s ease;
+    }
+
+    @keyframes softIn{
+      from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}
+    }
+
+    h1{font-size:1.75rem;margin-bottom:18px;font-weight:600;}
+
+    .typing{
+      font-size:0.96rem;
+      line-height:1.95;
+      min-height:160px;
+      opacity:0.96;
+    }
+
+    .btn{margin-top:36px;}
+
+    .btn button{
+      padding:16px 44px;
+      border:none;
+      border-radius:45px;
+      background:transparent;
+      color:#ffb6d9;
+      font-size:1.05rem;
+      font-weight:600;
+      cursor:pointer;
+      letter-spacing:1px;
+      text-shadow:0 0 6px #ff4fa3,0 0 14px #ff4fa3,0 0 28px #ff4fa3;
+      box-shadow:
+        0 0 14px rgba(255,79,163,0.75),
+        0 0 35px rgba(255,79,163,0.75),
+        inset 0 0 14px rgba(255,79,163,0.6);
+      transition:all .35s ease;
+      z-index:6;
+      position:relative;
+    }
+
+    .btn button:hover{
+      transform:scale(1.1);
+      box-shadow:
+        0 0 22px rgba(255,79,163,0.95),
+        0 0 55px rgba(255,79,163,0.95),
+        inset 0 0 18px rgba(255,79,163,0.95);
+    }
+
+    .thankyou{
+      position:absolute;
+      inset:0;
+      display:none;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      z-index:10;
+    }
+
+    .thankyou h2{
+      font-size:2.2rem;
+      font-weight:600;
+      text-shadow:0 0 20px rgba(255,182,193,1);
+      animation:fadeIn 1.8s ease forwards;
+    }
+
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+    .heart{
+      position:absolute;
+      font-size:16px;
+      animation:float 6s linear infinite;
+      opacity:0.95;
+      z-index:1;
+      pointer-events:none;
+    }
+
+    @keyframes float{
+      from{transform:translateY(110vh) scale(0.7);opacity:0;}
+      to{transform:translateY(-10vh) scale(1.3);opacity:1;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Zy May hihingin sana kong pabor 💗</h1>
+    <div class="typing" id="text"></div>
+    <div class="btn">
+      <button id="idoBtn">I DO</button>
+      <button id="nothanksBtn">NO THANKS</button>
+    </div>
+  </div>
+
+  <div class="thankyou" id="thankyou">
+    <h2>Thank you, Princess 👑💗</h2>
+  </div>
+
+<script>
+  const message = "May niluto ako. \n\nGusto ko sanang ikaw ang tumikim ng niluto ko at sabihin mo kung masarap ba o may kulang. \nOkay lang sakin kahit anong sabihin mo, gusto ko kasing makuha ang taste buds mo.\n PAYAG KABA?";
+  let i = 0;
+  const speed = 34;
+  const target = document.getElementById('text');
+
+  function typeEffect(){
+    if(i < message.length){
+      target.innerHTML += message.charAt(i) === '\n' ? '<br>' : message.charAt(i);
+      i++;
+      setTimeout(typeEffect, speed);
+    }
+  }
+  typeEffect();
+
+  const colors = ['#ff4d4d','#ff77b7','#6fa8ff'];
+
+  document.getElementById('idoBtn').addEventListener('click', ()=>{
+    document.getElementById('card').style.display = 'none';
+
+    setTimeout(()=>{
+      document.getElementById('thankyou').style.display = 'flex';
+    },800);
+
+    for(let i=0;i<160;i++){
+      setTimeout(createHeart, i*30);
+    }
+  });
+
+  function createHeart(){
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.color = colors[Math.floor(Math.random()*colors.length)];
+    heart.style.animationDuration = (Math.random()*3+3)+'s';
+    heart.style.fontSize = (Math.random()*16+12)+'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),10000000);
+  }
+</script>
+</body>
+</html>
